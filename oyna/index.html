@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Paper Boss">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Paper Boss</title>
+<style>
+html,body{margin:0;height:100%;background:#2B2D42;overflow:hidden;position:fixed;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:absolute;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:0;right:0;display:flex;justify-content:center}
+canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+@media (min-aspect-ratio:3/4){canvas{width:auto;aspect-ratio:9/16}}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#2B2D42;color:#fff;font:700 22px -apple-system,sans-serif;text-align:center;padding:24px}
+#load img{width:120px;border-radius:26px}#bar{width:220px;height:14px;border-radius:9px;background:#474A63;overflow:hidden}#fill{height:100%;width:3%;background:#FFC845}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+<div id="load"><img src="icon.png" alt=""><div id="msg">Paper Boss açılıyor</div><div id="bar"><div id="fill"></div></div></div>
+<script src="Build/web.loader.js"></script>
+<script>
+var c=document.getElementById("unity-canvas"),msg=document.getElementById("msg");
+addEventListener("contextmenu",function(e){e.preventDefault()});
+addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
+createUnityInstance(c,{
+  dataUrl:"Build/web.data",frameworkUrl:"Build/web.framework.js",codeUrl:"Build/web.wasm",
+  streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"Paper Boss",productVersion:"1.0",
+  autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
+  showBanner:function(m,t){if(t==="error")msg.textContent=m;}
+},function(p){document.getElementById("fill").style.width=Math.max(3,p*100)+"%"}).then(function(u){window.unityGame=u;document.getElementById("load").remove()}).catch(function(e){msg.textContent="Açılamadı: "+e});
+</script>
+</body>
+</html>

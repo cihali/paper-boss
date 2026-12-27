@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paper Boss: Ofis Tycoon</title>
+<meta name="description" content="Dosyaları taşı, parayı topla, tek odalı büroyu üç katlı şirkete çevir. Telefonunda hemen oyna.">
+<meta name="theme-color" content="#FFC845">
+<meta property="og:title" content="Paper Boss: Ofis Tycoon">
+<meta property="og:description" content="Dosyaları taşı, parayı topla, ofisini büyüt.">
+<meta property="og:image" content="img/ekran1.jpg">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<style>
+:root{--ink:#2B2D42;--navy:#34497A;--sun:#FFC845;--paper:#FFF6DF;--red:#E4483B;--green:#1F8A61;--muted:#5A5E77}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.55 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{background:var(--sun);padding:max(28px,env(safe-area-inset-top)) 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:34px;align-items:end}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.brand img{width:46px;height:46px;border-radius:12px}
+h1{font-size:clamp(42px,11vw,76px);letter-spacing:-.03em;margin:26px 0 16px}
+.lead{font-size:20px;max-width:30ch}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:66px;margin:26px 0 12px;padding:0 38px;border-radius:20px;background:var(--red);color:#fff;font-size:24px;font-weight:800;text-decoration:none;box-shadow:0 7px 0 #A82E24;transition:transform .08s,box-shadow .08s}
+.play:active{transform:translateY(5px);box-shadow:0 2px 0 #A82E24}
+.play:focus-visible,a:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.small{font-size:15px;color:#4B4020}
+.phone{justify-self:center;width:min(300px,78vw);border:10px solid var(--ink);border-bottom:0;border-radius:42px 42px 0 0;overflow:hidden;height:430px;background:var(--ink)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:32px 32px 0 0}
+section{padding:64px 0}
+h2{font-size:clamp(30px,6vw,44px);letter-spacing:-.02em;margin-bottom:28px}
+.loop{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.loop h3{font-size:23px;margin-bottom:6px}
+.loop li{border-top:5px solid var(--ink);padding-top:16px}
+.loop p,.install p{color:var(--muted)}
+.shots{background:var(--navy);color:#fff}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:min(260px,70vw);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 8px}
+.row img{width:100%;height:auto;border-radius:26px;display:block;scroll-snap-align:center}
+.install ol{margin:0;padding-left:1.3em;display:grid;gap:12px;font-size:19px}
+.install li::marker{font-weight:800;color:var(--red)}
+.install .play{margin-top:34px}
+footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px;color:var(--muted);border-top:1px solid #E5D7B0}
+@media(min-width:780px){.hero .wrap{grid-template-columns:1.15fr 1fr}.copy{padding-bottom:64px}.phone{height:560px;width:330px}.loop{grid-template-columns:repeat(4,1fr)}.row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}}
+@media(prefers-reduced-motion:reduce){.play{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="copy">
+    <div class="brand"><img src="img/icon.png" alt="">Paper Boss</div>
+    <h1>Kağıtlar arttıkça para artar.</h1>
+    <p class="lead">Dosyaları masalara dağıt, biriken parayı topla, tek odalı büroyu üç katlı şirkete çevir.</p>
+    <a class="play" href="oyna/">Hemen oyna</a>
+    <p class="small">Ücretsiz. İndirme ve üyelik yok, telefonunun tarayıcısında açılır.</p>
+  </div>
+  <div class="phone"><img src="img/ekran1.jpg" width="720" height="1560" alt="Patron ofiste yürüyor, masaların yanında para desteleri birikmiş"></div>
+</div></header>
+<main>
+<section><div class="wrap"><h2>Nasıl oynanır?</h2>
+  <ul class="loop">
+    <li><h3>Al</h3><p>Yazıcının önünde dur, dosyalar kucağına dizilsin.</p></li>
+    <li><h3>Ver</h3><p>Masaya yaklaş, çalışanın işe başlasın.</p></li>
+    <li><h3>Topla</h3><p>Masanın yanında biriken desteleri kap.</p></li>
+    <li><h3>Büyüt</h3><p>Yeni masa, kurye, oda ve kat aç.</p></li>
+  </ul></div></section>
+<section class="shots"><div class="wrap"><h2>Stajyerden müdüre, bürodan holdinge</h2>
+  <div class="row"><img src="img/ekran1.jpg" width="720" height="1560" loading="lazy" alt="Birinci kat: Evrak Ofisi"><img src="img/ekran2.jpg" width="720" height="1560" loading="lazy" alt="İkinci kat: Bilgi İşlem odası"><img src="img/ekran3.jpg" width="720" height="1560" loading="lazy" alt="Patron unvanları listesi"></div></div></section>
+<section class="install"><div class="wrap"><h2>iPhone’da tam ekran oyna</h2>
+  <ol><li>Bu sayfayı Safari’de aç ve “Hemen oyna”ya dokun.</li><li>Oyun açılınca Paylaş düğmesine bas.</li><li>“Ana Ekrana Ekle”yi seç. Artık ikonuna dokununca tam ekran açılır.</li></ol>
+  <a class="play" href="oyna/">Hemen oyna</a></div></section>
+</main>
+<footer><div class="wrap">Paper Boss deneme sürümü. İlerlemen yalnızca kendi telefonunda saklanır.</div></footer>
+</body>
+</html>
