@@ -15,23 +15,43 @@ html,body{margin:0;height:100%;background:#2B2D42;overflow:hidden;position:fixed
 canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
 @media (min-aspect-ratio:3/4){canvas{width:auto;aspect-ratio:9/16}}
 #load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#2B2D42;color:#fff;font:700 22px -apple-system,sans-serif;text-align:center;padding:24px}
+#other{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(43,45,66,.94);color:#fff;font:700 24px -apple-system,sans-serif;text-align:center;padding:28px}
+#other p{margin:0;max-width:300px;font-size:17px;font-weight:500;line-height:1.45}#other button{border:0;border-radius:16px;padding:16px 28px;background:#3DBE8B;color:#10261D;font:700 19px -apple-system,sans-serif;touch-action:manipulation}
 #load img{width:120px;border-radius:26px}#bar{width:220px;height:14px;border-radius:9px;background:#474A63;overflow:hidden}#fill{height:100%;width:3%;background:#FFC845}
 </style>
 </head>
 <body>
 <div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
 <div id="load"><img src="icon.png" alt=""><div id="msg">Paper Boss açılıyor</div><div id="bar"><div id="fill"></div></div></div>
-<script src="Build/web.loader.js"></script>
+<div id="other" role="alertdialog" aria-labelledby="ot"><div id="ot">Oyun başka sekmede açık</div><p>Kaydın bozulmasın diye bu sekme durdu.</p><button id="here">Buradan devam et</button></div>
+<script>
+// Kayıt ve sekme koruması: en son açılan sekme oynar, diğerleri durur ve kayda dokunamaz.
+window.PB=(function(){
+  var K="paperboss.kayit",T="paperboss.sekme",id=Date.now().toString(36)+Math.random().toString(36).slice(2),stopped=false;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function send(m){if(window.unityGame&&!stopped)try{window.unityGame.SendMessage("Game",m)}catch(e){}}
+  function owner(){if(stopped)return false;var t=get(T);return t===null||t===id}
+  function check(){if(!stopped&&!owner()){send("WebStop");stopped=true;document.getElementById("other").style.display="flex"}return !stopped}
+  try{localStorage.setItem(T,id)}catch(e){}
+  addEventListener("storage",function(e){if(e.key===T)check()});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)send("WebHidden");else if(check())send("WebVisible")});
+  addEventListener("pagehide",function(){send("WebHidden")});
+  addEventListener("pageshow",function(){check()});
+  document.getElementById("here").onclick=function(){location.reload()};
+  return{owner:owner,check:check,read:function(){return get(K)},write:function(s){try{localStorage.setItem(K,s)}catch(e){try{localStorage.removeItem(K)}catch(_){}}}};
+})();
+</script>
+<script src="Build/web.loader.js?v=001e2f16"></script>
 <script>
 var c=document.getElementById("unity-canvas"),msg=document.getElementById("msg");
 addEventListener("contextmenu",function(e){e.preventDefault()});
 addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
 createUnityInstance(c,{
-  dataUrl:"Build/web.data",frameworkUrl:"Build/web.framework.js",codeUrl:"Build/web.wasm",
+  dataUrl:"Build/web.data?v=001e2f16",frameworkUrl:"Build/web.framework.js?v=001e2f16",codeUrl:"Build/web.wasm?v=001e2f16",
   streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"Paper Boss",productVersion:"1.0",
   autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:function(m,t){if(t==="error")msg.textContent=m;}
-},function(p){document.getElementById("fill").style.width=Math.max(3,p*100)+"%"}).then(function(u){window.unityGame=u;document.getElementById("load").remove()}).catch(function(e){msg.textContent="Açılamadı: "+e});
+},function(p){document.getElementById("fill").style.width=Math.max(3,p*100)+"%"}).then(function(u){window.unityGame=u;document.getElementById("load").remove();if(!PB.owner()){u.SendMessage("Game","WebStop");PB.check()}}).catch(function(e){msg.textContent="Açılamadı: "+e});
 </script>
 </body>
 </html>
