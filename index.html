@@ -41,9 +41,10 @@ h2{font-size:clamp(30px,6vw,44px);letter-spacing:-.02em;margin-bottom:28px}
 .row img{width:100%;height:auto;border-radius:26px;display:block;scroll-snap-align:center}
 .install ol{margin:0;padding-left:1.3em;display:grid;gap:12px;font-size:19px}
 .install li::marker{font-weight:800;color:var(--red)}
+.install{padding-top:0}
 .install .play{margin-top:34px}
 footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px;color:var(--muted);border-top:1px solid #E5D7B0}
-@media(min-width:780px){.hero .wrap{grid-template-columns:1.15fr 1fr}.copy{padding-bottom:64px}.phone{height:560px;width:330px}.loop{grid-template-columns:repeat(4,1fr)}.row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}}
+@media(min-width:780px){.hero .wrap{grid-template-columns:1.15fr 1fr}.copy{padding-bottom:64px}.phone{height:560px;width:330px}.loop{grid-template-columns:repeat(4,1fr)}.row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}.row.four{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){.play{transition:none}}
 </style>
 </head>
@@ -52,7 +53,7 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px;co
   <div class="copy">
     <div class="brand"><img src="img/icon.png" alt="">Paper Boss</div>
     <h1>Kağıtlar arttıkça para artar.</h1>
-    <p class="lead">Dosyaları masalara dağıt, biriken parayı topla, tek odalı büroyu üç katlı şirkete çevir.</p>
+    <p class="lead">Dosyaları masalara dağıt, biriken parayı topla, tek odalı bürodan Ay’daki ofise kadar büyü.</p>
     <a class="play" href="oyna/">Hemen oyna</a>
     <p class="small">Ücretsiz. İndirme ve üyelik yok, telefonunun tarayıcısında açılır.</p>
   </div>
@@ -64,10 +65,12 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px;co
     <li><h3>Al</h3><p>Yazıcının önünde dur, dosyalar kucağına dizilsin.</p></li>
     <li><h3>Ver</h3><p>Masaya yaklaş, çalışanın işe başlasın.</p></li>
     <li><h3>Topla</h3><p>Masanın yanında biriken desteleri kap.</p></li>
-    <li><h3>Büyüt</h3><p>Yeni masa, kurye, oda ve kat aç.</p></li>
+    <li><h3>Büyüt</h3><p>Yeni masa, kurye, oda, kat ve şehir aç.</p></li>
   </ul></div></section>
 <section class="shots"><div class="wrap"><h2>Stajyerden müdüre, bürodan holdinge</h2>
   <div class="row"><img src="img/ekran1.jpg" width="720" height="1560" loading="lazy" alt="Birinci kat: Evrak Ofisi"><img src="img/ekran2.jpg" width="720" height="1560" loading="lazy" alt="İkinci kat: Bilgi İşlem odası"><img src="img/ekran3.jpg" width="720" height="1560" loading="lazy" alt="Patron unvanları listesi"></div></div></section>
+<section><div class="wrap"><h2>Kediler İstanbul’da, uzaylılar Ay’da</h2>
+  <div class="row four"><img src="img/sehir1.jpg" width="720" height="1560" loading="lazy" alt="İstanbul ofisi: kediler çalışıyor, arkada taş kule"><img src="img/sehir2.jpg" width="720" height="1560" loading="lazy" alt="Kahire ofisi: maymunlar ve tilkiler, arkada piramit"><img src="img/sehir3.jpg" width="720" height="1560" loading="lazy" alt="Tokyo ofisi: pandalar ve tavşanlar, arkada pagoda"><img src="img/sehir4.jpg" width="720" height="1560" loading="lazy" alt="Ay ofisi: kasklı uzaylılar ve penguenler, arkada roket"></div></div></section>
 <section class="install"><div class="wrap"><h2>iPhone’da tam ekran oyna</h2>
   <ol><li>Bu sayfayı Safari’de aç ve “Hemen oyna”ya dokun.</li><li>Oyun açılınca Paylaş düğmesine bas.</li><li>“Ana Ekrana Ekle”yi seç. Artık ikonuna dokununca tam ekran açılır.</li></ol>
   <a class="play" href="oyna/">Hemen oyna</a></div></section>
