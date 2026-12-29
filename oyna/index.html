@@ -43,13 +43,13 @@ window.PB=(function(){
   return{owner:owner,check:check,read:function(){return get(K)},write:function(s){try{localStorage.setItem(K,s)}catch(e){try{localStorage.removeItem(K)}catch(_){}}}};
 })();
 </script>
-<script src="Build/web.loader.js?v=40feef81"></script>
+<script src="Build/web.loader.js?v=0ce0cbef"></script>
 <script>
 var c=document.getElementById("unity-canvas"),msg=document.getElementById("msg");
 addEventListener("contextmenu",function(e){e.preventDefault()});
 addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
 createUnityInstance(c,{
-  dataUrl:"Build/web.data?v=40feef81",frameworkUrl:"Build/web.framework.js?v=40feef81",codeUrl:"Build/web.wasm?v=40feef81",
+  dataUrl:"Build/web.data?v=0ce0cbef",frameworkUrl:"Build/web.framework.js?v=0ce0cbef",codeUrl:"Build/web.wasm?v=0ce0cbef",
   streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"Paper Boss",productVersion:"1.0",
   autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:function(m,t){if(t==="error")msg.textContent=m;}
