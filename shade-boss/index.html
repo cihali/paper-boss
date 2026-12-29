@@ -43,13 +43,13 @@ window.SB=(function(){
   return{owner:owner,check:check,read:function(){return get(K)},write:function(s){try{localStorage.setItem(K,s)}catch(e){try{localStorage.removeItem(K)}catch(_){}}}};
 })();
 </script>
-<script src="Build/web.loader.js?v=b5dc5f46"></script>
+<script src="Build/web.loader.js?v=b80e5385"></script>
 <script>
 var c=document.getElementById("unity-canvas"),msg=document.getElementById("msg");
 addEventListener("contextmenu",function(e){e.preventDefault()});
 addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
 createUnityInstance(c,{
-  dataUrl:"Build/web.data?v=b5dc5f46",frameworkUrl:"Build/web.framework.js?v=b5dc5f46",codeUrl:"Build/web.wasm?v=b5dc5f46",
+  dataUrl:"Build/web.data?v=b80e5385",frameworkUrl:"Build/web.framework.js?v=b80e5385",codeUrl:"Build/web.wasm?v=b80e5385",
   streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"Shade Boss",productVersion:"1.0",
   autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:function(m,t){if(t==="error")msg.textContent=m;}
