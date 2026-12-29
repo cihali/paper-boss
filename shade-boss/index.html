@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shade Boss">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Shade Boss</title>
+<style>
+html,body{margin:0;height:100%;background:#2C2560;overflow:hidden;position:fixed;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:absolute;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:0;right:0;display:flex;justify-content:center}
+canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+@media (min-aspect-ratio:3/4){canvas{width:auto;aspect-ratio:9/16}}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#2C2560;color:#fff;font:700 22px -apple-system,sans-serif;text-align:center;padding:24px}
+#other{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(43,45,66,.94);color:#fff;font:700 24px -apple-system,sans-serif;text-align:center;padding:28px}
+#other p{margin:0;max-width:300px;font-size:17px;font-weight:500;line-height:1.45}#other button{border:0;border-radius:16px;padding:16px 28px;background:#3DBE8B;color:#10261D;font:700 19px -apple-system,sans-serif;touch-action:manipulation}
+#load img{width:120px;border-radius:26px}#bar{width:220px;height:14px;border-radius:9px;background:#474A63;overflow:hidden}#fill{height:100%;width:3%;background:#FFC845}
+#yeni{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;display:none;padding:14px 24px;border-radius:16px;background:#3DBE8B;color:#fff;font:700 18px system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 0 #2B8F68}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+<div id="load"><img src="icon.png" alt=""><div id="msg">Shade Boss açılıyor</div><div id="bar"><div id="fill"></div></div></div>
+<div id="yeni" role="status"></div>
+<div id="other" role="alertdialog" aria-labelledby="ot"><div id="ot">Oyun başka sekmede açık</div><p>Kaydın bozulmasın diye bu sekme durdu.</p><button id="here">Buradan devam et</button></div>
+<script>
+// Kayıt ve sekme koruması: en son açılan sekme oynar, diğerleri durur ve kayda dokunamaz.
+window.SB=(function(){
+  var K="shadeboss.kayit",T="shadeboss.sekme",id=Date.now().toString(36)+Math.random().toString(36).slice(2),stopped=false;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function send(m){if(window.unityGame&&!stopped)try{window.unityGame.SendMessage("Game",m)}catch(e){}}
+  function owner(){if(stopped)return false;var t=get(T);return t===null||t===id}
+  function check(){if(!stopped&&!owner()){send("WebStop");stopped=true;document.getElementById("other").style.display="flex"}return !stopped}
+  try{localStorage.setItem(T,id)}catch(e){}
+  addEventListener("storage",function(e){if(e.key===T)check()});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)send("WebHidden");else if(check())send("WebVisible")});
+  addEventListener("pagehide",function(){send("WebHidden")});
+  addEventListener("pageshow",function(){check()});
+  document.getElementById("here").onclick=function(){location.reload()};
+  return{owner:owner,check:check,read:function(){return get(K)},write:function(s){try{localStorage.setItem(K,s)}catch(e){try{localStorage.removeItem(K)}catch(_){}}}};
+})();
+</script>
+<script src="Build/web.loader.js?v=b5dc5f46"></script>
+<script>
+var c=document.getElementById("unity-canvas"),msg=document.getElementById("msg");
+addEventListener("contextmenu",function(e){e.preventDefault()});
+addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
+createUnityInstance(c,{
+  dataUrl:"Build/web.data?v=b5dc5f46",frameworkUrl:"Build/web.framework.js?v=b5dc5f46",codeUrl:"Build/web.wasm?v=b5dc5f46",
+  streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"Shade Boss",productVersion:"1.0",
+  autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
+  showBanner:function(m,t){if(t==="error")msg.textContent=m;}
+},function(p){document.getElementById("fill").style.width=Math.max(3,p*100)+"%"}).then(function(u){window.unityGame=u;document.getElementById("load").remove();if(!SB.owner()){u.SendMessage("Game","WebStop");SB.check()}}).catch(function(e){msg.textContent="Açılamadı: "+e});
+</script>
+<script>
+// Kendi kendini güncelleme: sitede yeni sürüm varsa kaydeder ve sayfayı yeniler, oyun kaldığı yerden sürer.
+(function(){
+  var now=(document.querySelector('script[src*="web.loader.js"]').src.split("?v=")[1]||""),box=document.getElementById("yeni"),busy=false,TRY="shadeboss.guncelleme";
+  function say(t,ms){box.textContent=t;box.style.display="block";if(ms)setTimeout(function(){box.style.display="none"},ms)}
+  function mem(v){try{if(v===undefined)return JSON.parse(sessionStorage.getItem(TRY)||"null");sessionStorage.setItem(TRY,JSON.stringify(v))}catch(e){return null}}
+  var last=mem();if(last&&last.v===now&&!last.ok){mem({v:now,ok:1,t:0});say("Oyun güncellendi!",5000)}
+  function look(){
+    if(busy||document.hidden||!window.unityGame||!SB.owner())return;
+    fetch("surum.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){
+      v=v.trim();if(!/^[0-9a-f]{8}$/.test(v)||v===now||busy)return;
+      var m=mem();if(m&&m.v===v&&Date.now()-m.t<120000)return; // yenileme eski sayfayı getirdiyse 2 dakika bekle
+      busy=true;say("Yeni sürüm geldi, oyun güncelleniyor");
+      setTimeout(function(){
+        if(!SB.owner()){busy=false;box.style.display="none";return}
+        mem({v:v,t:Date.now()});try{window.unityGame.SendMessage("Game","WebHidden")}catch(e){}
+        location.replace(location.pathname+"?s="+v);
+      },4000);
+    }).catch(function(){});
+  }
+  setInterval(look,60000);setTimeout(look,15000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(look,1500)});
+})();
+</script>
+</body>
+</html>

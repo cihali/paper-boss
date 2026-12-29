@@ -43,6 +43,7 @@ h2{font-size:clamp(30px,6vw,44px);letter-spacing:-.02em;margin-bottom:28px}
 .install li::marker{font-weight:800;color:var(--red)}
 .install{padding-top:0}
 .install .play{margin-top:34px}
+.shade{background:#2C2560;color:#fff}.shade h2{margin:22px 0 14px}.shade .lead{max-width:52ch}.shade .row{margin-top:18px}
 footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px;color:var(--muted);border-top:1px solid #E5D7B0}
 @media(min-width:780px){.hero .wrap{grid-template-columns:1.15fr 1fr}.copy{padding-bottom:64px}.phone{height:560px;width:330px}.loop{grid-template-columns:repeat(4,1fr)}.row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}.row.four{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){.play{transition:none}}
@@ -60,6 +61,13 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px;co
   <div class="phone"><img src="img/ekran1.jpg" width="720" height="1560" alt="Patron ofiste yürüyor, masaların yanında para desteleri birikmiş"></div>
 </div></header>
 <main>
+<section class="shade" id="shade-boss"><div class="wrap">
+  <div class="brand"><img src="shade-boss/icon.png" alt="">Yeni oyun: Shade Boss</div>
+  <h2>Gölge sat, güneşi kovala.</h2>
+  <p class="lead">Şemsiye, kule ve dev kedi dik. Güneş döndükçe gölgeler kayar, müşteriler peşinden koşar. Challenge’lar, görevler ve hiç bitmeyen rebirth seni bekliyor.</p>
+  <a class="play" href="shade-boss/">Shade Boss’u oyna</a>
+  <div class="row"><img src="img/shade1.jpg" width="720" height="1134" loading="lazy" alt="İki Güneş bölgesi: her yapının iki gölgesi var"><img src="img/shade2.jpg" width="720" height="1134" loading="lazy" alt="Kutup: aynalar meydana ışık yansıtıyor"><img src="img/shade3.jpg" width="720" height="1134" loading="lazy" alt="Eski Şehir: müşteriler evlerin gölgesinde"></div>
+</div></section>
 <section><div class="wrap"><h2>Nasıl oynanır?</h2>
   <ul class="loop">
     <li><h3>Al</h3><p>Yazıcının önünde dur, dosyalar kucağına dizilsin.</p></li>
@@ -75,6 +83,6 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px;co
   <ol><li>Bu sayfayı Safari’de aç ve “Hemen oyna”ya dokun.</li><li>Oyun açılınca Paylaş düğmesine bas.</li><li>“Ana Ekrana Ekle”yi seç. Artık ikonuna dokununca tam ekran açılır.</li></ol>
   <a class="play" href="oyna/">Hemen oyna</a></div></section>
 </main>
-<footer><div class="wrap">Paper Boss deneme sürümü. İlerlemen yalnızca kendi telefonunda saklanır.</div></footer>
+<footer><div class="wrap">Paper Boss ve Shade Boss deneme sürümleridir. İlerlemen yalnızca kendi telefonunda saklanır.</div></footer>
 </body>
 </html>
